@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "613787560971",
+    "project_id": "hbommi-cmsc5303-flutter",
+    "storage_bucket": "hbommi-cmsc5303-flutter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:613787560971:android:ebb055a459db21ccfd6b0e",
+        "android_client_info": {
+          "package_name": "edu.uco.hbommi.cmsc5303.apptemplate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAk9vpMs0BrjhfQWZdRpUcyD-Dr77JqI5M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:613787560971:android:336c00b8aaf17adefd6b0e",
+        "android_client_info": {
+          "package_name": "edu.uco.hbommi.cmsc5303.myjournalapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAk9vpMs0BrjhfQWZdRpUcyD-Dr77JqI5M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
