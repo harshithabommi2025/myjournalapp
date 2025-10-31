@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:myjournalapp/view/editjournal_screen.dart';
 import 'firebase_options.dart';
 import 'view/createaccount_screen.dart';
 import 'view/start_dispatcher.dart';
@@ -21,6 +22,7 @@ class MyJournalApp extends StatelessWidget {
       routes: {
         StartDispatcher.routeName: (context) => const StartDispatcher(),
         CreateAccountScreen.routeName: (context) => const CreateAccountScreen(),
+        EditJournalScreen.routeName: (context) => const EditJournalScreen(),
       },
     );
   }

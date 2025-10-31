@@ -1,6 +1,5 @@
 // import 'package:apptemplate/controller/firebase_controller.dart';
 import 'package:flutter/material.dart';
-
 import '../controller/firebase_controller.dart';
 import '../controller/homescreen_controller.dart';
 import '../model/homescreen_model.dart';
@@ -28,6 +27,7 @@ class HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
+      canPop: true,
       child: Scaffold(
         appBar: AppBar(title: const Text('Home')),
         body: Center(
@@ -37,6 +37,10 @@ class HomeScreenState extends State<HomeScreen> {
           ),
         ),
         drawer: drawerview(),
+        floatingActionButton: FloatingActionButton(
+          onPressed: controller.onPressedCreateNewEntry,
+          child: const Icon(Icons.add),
+        ),
       ),
     );
   }
@@ -48,7 +52,7 @@ class HomeScreenState extends State<HomeScreen> {
         children: [
           UserAccountsDrawerHeader(
             decoration: const BoxDecoration(color: Colors.blue),
-            accountName: Text(model.user.displayName ?? 'No Name'),
+            accountName: Text('UID: ${model.user.uid}'),
             accountEmail: Text(model.user.email ?? 'No Email'),
             currentAccountPicture: CircleAvatar(
               backgroundColor: Colors.white,

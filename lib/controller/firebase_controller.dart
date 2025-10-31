@@ -1,6 +1,22 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../model/journalentry.dart';
+
 User? currentUser;
+
+const String journalCollection = 'journals';
+
+// add journal entry to Firestore
+Future<String> addJournalEntry(JournalEntry entry) async {
+  if (currentUser == null) {
+    throw Exception('User not authenticated');
+  }
+  final docRef = await FirebaseFirestore.instance
+      .collection(journalCollection)
+      .add(entry.toFirestore());
+  return docRef.id;
+}
 
 Future<void> firebaseSignIn({
   required String email,

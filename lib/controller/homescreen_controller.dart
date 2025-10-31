@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../view/home_screen.dart';
+import '../view/editjournal_screen.dart';
 import 'firebase_controller.dart';
 
 class HomeScreenController {
@@ -7,13 +8,11 @@ class HomeScreenController {
 
   HomeScreenController(this.state);
 
-  Future<void> signOut() async {
+  void signOut() async {
     await firebaseSignOut();
-    currentUser = null;
-    if (state.mounted) {
-      Navigator.of(
-        state.context,
-      ).pushNamedAndRemoveUntil('/start', (route) => false);
-    }
+  }
+
+  void onPressedCreateNewEntry() {
+    Navigator.pushNamed(state.context, EditJournalScreen.routeName);
   }
 }

@@ -42,7 +42,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyCTiuIyj59Pwu24wj_mRl0u_j38AdOSbCM',
-    appId: '1:613787560971:web:6fd48438e7fe4535fd6b0e',
+    appId: '1:613787560971:web:05a0cd6e82c8c079fd6b0e',
     messagingSenderId: '613787560971',
     projectId: 'hbommi-cmsc5303-flutter',
     authDomain: 'hbommi-cmsc5303-flutter.firebaseapp.com',
@@ -83,4 +83,5 @@ class DefaultFirebaseOptions {
     authDomain: 'hbommi-cmsc5303-flutter.firebaseapp.com',
     storageBucket: 'hbommi-cmsc5303-flutter.firebasestorage.app',
   );
+
 }
