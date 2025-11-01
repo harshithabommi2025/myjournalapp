@@ -56,9 +56,12 @@ Future<void> firebaseSignOut() async {
   await FirebaseAuth.instance.signOut();
 }
 
-// Future<void> firebaseSignOut({
-//   required String email,
-//   required String password,
-// }) async {
-//   await FirebaseAuth.instance.signOut();
-// }
+Future<void> updateJournalEntryInFirestore(JournalEntry entry) async {
+  if (currentUser == null) {
+    throw Exception('User not authenticated');
+  }
+  await FirebaseFirestore.instance
+      .collection(journalCollection)
+      .doc(entry.docId)
+      .update(entry.toFirestore());
+}

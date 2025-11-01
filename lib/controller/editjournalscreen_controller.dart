@@ -34,6 +34,8 @@ class EditJournalScreenController {
         state.model.entryEdited.setDocId(docId);
       } else {
         // Existing entry, keep the original ID
+        state.model.entryEdited.createdAt = DateTime.now();
+        await updateJournalEntryInFirestore(state.model.entryEdited);
       }
 
       state.model.entryOriginal = state.model.entryEdited;
@@ -48,12 +50,12 @@ class EditJournalScreenController {
       state.callSetState(() {
         state.model.isSaving = false;
       });
-      print('Error saving journal entry: $e');
+      print('Error saving entry: $e');
       if (state.mounted) {
         // Show error alert message if the state is still mounted
         showAlertMessage(
           context: state.context,
-          message: 'Error saving entry: $e',
+          message: 'Error saving journal entry: $e',
         );
       }
     }
