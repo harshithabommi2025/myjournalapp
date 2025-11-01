@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 enum JournalEntryKey { title, content, uid, createdAt, email, docId, keywords }
 
 class JournalEntry {
@@ -33,6 +35,14 @@ class JournalEntry {
       docId = other.docId,
       keywords = List.from(other.keywords); //deep copy of keywords
 
+  JournalEntry.fromFirestore({required Map<String, dynamic> data, required id})
+    : title = data[JournalEntryKey.title.name] ?? '',
+      content = data[JournalEntryKey.content.name] ?? '',
+      uid = data[JournalEntryKey.uid.name] ?? '',
+      email = data[JournalEntryKey.email.name] ?? '',
+      createdAt = _parseCreateAt(data[JournalEntryKey.createdAt.name]),
+      docId = id,
+      keywords = List<String>.from(data[JournalEntryKey.keywords.name] ?? []);
   Map<String, dynamic> toFirestore() {
     return {
       JournalEntryKey.title.name: title,
@@ -40,8 +50,16 @@ class JournalEntry {
       JournalEntryKey.uid.name: uid,
       JournalEntryKey.email.name: email,
       JournalEntryKey.createdAt.name: createdAt,
-      JournalEntryKey.docId.name: docId,
       JournalEntryKey.keywords.name: keywords,
     };
+  }
+
+  static DateTime _parseCreateAt(dynamic timestampData) {
+    if (timestampData == null || timestampData is! Timestamp) {
+      return DateTime.now();
+    }
+    return DateTime.fromMillisecondsSinceEpoch(
+      timestampData.millisecondsSinceEpoch,
+    );
   }
 }

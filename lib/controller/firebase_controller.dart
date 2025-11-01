@@ -18,6 +18,20 @@ Future<String> addJournalEntry(JournalEntry entry) async {
   return docRef.id;
 }
 
+Future<List<JournalEntry>> fetchJournalEntries() async {
+  if (currentUser == null) {
+    throw Exception('User not authenticated');
+  }
+  final querySnapshot = await FirebaseFirestore.instance
+      .collection(journalCollection)
+      .where(JournalEntryKey.uid.name, isEqualTo: currentUser!.uid)
+      .get();
+
+  return querySnapshot.docs.map((doc) {
+    return JournalEntry.fromFirestore(data: doc.data(), id: doc.id);
+  }).toList();
+}
+
 Future<void> firebaseSignIn({
   required String email,
   required String password,

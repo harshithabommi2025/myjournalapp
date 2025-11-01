@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:myjournalapp/controller/editjournalscreen_controller.dart';
+import 'package:myjournalapp/model/editjournalscreen_model.dart';
 import 'package:myjournalapp/model/journalentry.dart';
-import '../controller/editjournalscreen_controller.dart';
-import '../model/editjournalscreen_model.dart';
 
 class EditJournalScreen extends StatefulWidget {
   static const String routeName = '/editJournalScreen';
@@ -17,7 +17,6 @@ class EditJournalScreenState extends State<EditJournalScreen> {
   late EditJournalScreenModel model;
   late EditJournalScreenController controller;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
   @override
   void initState() {
     super.initState();
@@ -43,7 +42,9 @@ class EditJournalScreenState extends State<EditJournalScreen> {
           ),
         ],
       ),
-      body: editJournalForm(),
+      body: model.isSaving
+          ? const Center(child: CircularProgressIndicator())
+          : editJournalForm(),
     );
   }
 

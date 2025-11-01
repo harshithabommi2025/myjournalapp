@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:myjournalapp/controller/firebase_controller.dart';
 import 'package:myjournalapp/view/editjournal_screen.dart';
+import 'package:myjournalapp/view/home_screen.dart';
 import 'package:myjournalapp/view/show_alert.dart';
 
 class EditJournalScreenController {
@@ -18,9 +19,10 @@ class EditJournalScreenController {
 
     currentState.save();
 
-    print('Saving entry: ${state.model.entryEdited}');
-    print('Content: ${state.model.entryEdited.content}');
-    print('Keywords: ${state.model.entryEdited.keywords.join(', ')}');
+    state.callSetState(() {
+      state.model.isSaving = true;
+    });
+    print('Progress indicator should be showing: ${state.model.isSaving}');
 
     try {
       if (state.model.entryOriginal == null) {
@@ -33,10 +35,22 @@ class EditJournalScreenController {
       } else {
         // Existing entry, keep the original ID
       }
+
+      state.model.entryOriginal = state.model.entryEdited;
+      // state.callSetState(() {
+      //   state.model.isSaving = false;
+      // });
+      // Navigate back to the previous screen
+      if (state.mounted) {
+        Navigator.pushNamed(state.context, HomeScreen.routeName);
+      }
     } catch (e) {
+      state.callSetState(() {
+        state.model.isSaving = false;
+      });
       print('Error saving journal entry: $e');
       if (state.mounted) {
-        // Show error alert
+        // Show error alert message if the state is still mounted
         showAlertMessage(
           context: state.context,
           message: 'Error saving entry: $e',
