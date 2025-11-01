@@ -25,6 +25,7 @@ Future<List<JournalEntry>> fetchJournalEntries() async {
   final querySnapshot = await FirebaseFirestore.instance
       .collection(journalCollection)
       .where(JournalEntryKey.uid.name, isEqualTo: currentUser!.uid)
+      .orderBy(JournalEntryKey.createdAt.name, descending: true)
       .get();
 
   return querySnapshot.docs.map((doc) {

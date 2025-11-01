@@ -6,8 +6,10 @@ import 'package:myjournalapp/model/journalentry.dart';
 class EditJournalScreen extends StatefulWidget {
   static const String routeName = '/editJournalScreen';
   final JournalEntry? entry;
+  final String screenTitle;
 
-  const EditJournalScreen({super.key, this.entry});
+  const EditJournalScreen({super.key, this.entry})
+    : screenTitle = entry == null ? 'Create New Entry' : 'Edit Journal Entry';
 
   @override
   EditJournalScreenState createState() => EditJournalScreenState();
@@ -34,7 +36,7 @@ class EditJournalScreenState extends State<EditJournalScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Edit Journal Entry'),
+        title: Text(widget.screenTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.check),
